@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Beijoca — Aluguel de Lancha Azimut 60 Pés</title>
+
+  <!-- Google Fonts — tipografia premium -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Outfit:wght@200;300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Leaflet CSS — mapa interativo -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+
+  <!-- ========== LOADER ========== -->
+  <div id="loader" class="loader">
+    <div class="loader__inner">
+      <span class="loader__brand">Beijoca</span>
+      <div class="loader__bar"><div class="loader__progress"></div></div>
+    </div>
+  </div>
+
+  <!-- ========== NAVIGATION ========== -->
+  <nav class="nav">
+    <a href="#" class="nav__logo">Beijoca</a>
+    <ul class="nav__links">
+      <li><a href="#como-funciona">Como Funciona</a></li>
+      <li><a href="#embarque">Embarque</a></li>
+      <li><a href="#roteiro">Roteiro</a></li>
+      <li><a href="#bordo">A Bordo</a></li>
+      <li><a href="#contact">Contato</a></li>
+    </ul>
+  </nav>
+
+  <!-- ========== HERO ========== -->
+  <section class="hero" id="hero">
+    <img
+      src="assets/images/hero.png"
+      alt="Lancha Beijoca — Azimut 60 pés"
+      class="hero__image"
+    />
+
+    <div class="hero__overlay"></div>
+
+    <div class="hero__content">
+      <p class="hero__eyebrow">Direto com o proprietário</p>
+      <h1 class="hero__title">Beijoca</h1>
+      <p class="hero__subtitle">Azimut 60 pés — Alugue para seu passeio</p>
+    </div>
+
+    <div class="hero__scroll-hint">
+      <span>Scroll</span>
+      <div class="hero__scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- ========== POR QUE DIRETO COM O DONO ========== -->
+  <section class="section section--overview" id="como-funciona">
+    <div class="container">
+      <div class="split">
+        <div class="split__left reveal">
+          <p class="section__eyebrow">Sem intermediários</p>
+          <h2 class="section__title">Fale direto com o dono</h2>
+        </div>
+        <div class="split__right reveal reveal--delay">
+          <p class="section__text">
+            Aqui você não fala com empresa, agência ou intermediário.
+            <strong>O contato é direto com o proprietário da embarcação</strong>,
+            o que garante o melhor atendimento, flexibilidade e o melhor preço — sem taxas extras.
+          </p>
+          <p class="section__text">
+            A <strong>Beijoca</strong> é uma Azimut 60 pés completa, pronta para receber
+            você e seus convidados para um dia inesquecível no mar. Embarque, relaxe
+            e deixe tudo com a gente.
+          </p>
+          <a href="#contact" class="btn" style="margin-top: 1rem;">Falar com o Proprietário</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== COMO FUNCIONA ========== -->
+  <section class="section section--how" id="embarque">
+    <div class="container">
+      <div class="section__header reveal">
+        <p class="section__eyebrow">Como funciona</p>
+        <h2 class="section__title">Escolha o embarque e o horário</h2>
+      </div>
+
+      <!-- Pontos de embarque -->
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:2rem; margin-bottom:clamp(3rem,6vw,5rem);">
+
+        <!-- Card Santos -->
+        <div class="reveal" style="background:#fff; border-radius:20px; overflow:hidden; box-shadow:0 8px 40px rgba(0,0,0,0.08); border:1px solid rgba(0,0,0,0.04); transition:transform 0.4s cubic-bezier(.25,.1,.25,1), box-shadow 0.4s cubic-bezier(.25,.1,.25,1);" onmouseover="this.style.transform='translateY(-6px)';this.style.boxShadow='0 24px 64px rgba(0,0,0,0.12)';" onmouseout="this.style.transform='';this.style.boxShadow='0 8px 40px rgba(0,0,0,0.08)';">
+          <!-- Top bar -->
+          <div style="background:#0a0a0a; padding:1rem 1.8rem; display:flex; align-items:center; justify-content:space-between;">
+            <span style="font-family:'Outfit',sans-serif; font-size:0.68rem; font-weight:500; letter-spacing:0.15em; text-transform:uppercase; color:#c8a96e;">Opção 1</span>
+            <span style="display:inline-flex; align-items:center; gap:0.4rem; padding:0.3rem 0.9rem; background:rgba(200,169,110,0.15); border-radius:60px; font-size:0.7rem; font-weight:500; color:#c8a96e; letter-spacing:0.05em;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              Santos
+            </span>
+          </div>
+          <!-- Body -->
+          <div style="padding:2rem 1.8rem;">
+            <h3 style="font-family:'Cormorant Garamond',serif; font-size:1.6rem; font-weight:400; color:#1a1a1a; margin-bottom:0.6rem;">Ponte Edgar Perdigão</h3>
+            <p style="font-size:0.9rem; color:#6b6b6b; margin-bottom:1.5rem; line-height:1.6;">Ponta da Praia, Santos — SP</p>
+            <!-- Info chips -->
+            <div style="display:flex; flex-wrap:wrap; gap:0.6rem;">
+              <span style="display:inline-flex; align-items:center; gap:0.4rem; padding:0.5rem 1rem; background:#f5f2ed; border-radius:10px; font-size:0.78rem; color:#1a1a1a;">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#c8a96e" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
+                Estacionamento
+              </span>
+              <span style="display:inline-flex; align-items:center; gap:0.4rem; padding:0.5rem 1rem; background:#f5f2ed; border-radius:10px; font-size:0.78rem; color:#1a1a1a;">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#c8a96e" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                Fácil acesso
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card Guarujá -->
+        <div class="reveal reveal--delay" style="background:#fff; border-radius:20px; overflow:hidden; box-shadow:0 8px 40px rgba(0,0,0,0.08); border:1px solid rgba(0,0,0,0.04); transition:transform 0.4s cubic-bezier(.25,.1,.25,1), box-shadow 0.4s cubic-bezier(.25,.1,.25,1);" onmouseover="this.style.transform='translateY(-6px)';this.style.boxShadow='0 24px 64px rgba(0,0,0,0.12)';" onmouseout="this.style.transform='';this.style.boxShadow='0 8px 40px rgba(0,0,0,0.08)';">
+          <!-- Top bar -->
+          <div style="background:#0a0a0a; padding:1rem 1.8rem; display:flex; align-items:center; justify-content:space-between;">
+            <span style="font-family:'Outfit',sans-serif; font-size:0.68rem; font-weight:500; letter-spacing:0.15em; text-transform:uppercase; color:#c8a96e;">Opção 2</span>
+            <span style="display:inline-flex; align-items:center; gap:0.4rem; padding:0.3rem 0.9rem; background:rgba(200,169,110,0.15); border-radius:60px; font-size:0.7rem; font-weight:500; color:#c8a96e; letter-spacing:0.05em;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              Guarujá
+            </span>
+          </div>
+          <!-- Body -->
+          <div style="padding:2rem 1.8rem;">
+            <h3 style="font-family:'Cormorant Garamond',serif; font-size:1.6rem; font-weight:400; color:#1a1a1a; margin-bottom:0.6rem;">Marina Sunshine</h3>
+            <p style="font-size:0.9rem; color:#6b6b6b; margin-bottom:1.5rem; line-height:1.6;">Av. Luiz Alberto Zanoni, 75 — Guarujá, SP</p>
+            <!-- Info chips -->
+            <div style="display:flex; flex-wrap:wrap; gap:0.6rem;">
+              <span style="display:inline-flex; align-items:center; gap:0.4rem; padding:0.5rem 1rem; background:#f5f2ed; border-radius:10px; font-size:0.78rem; color:#1a1a1a;">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#c8a96e" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
+                Estacionamento
+              </span>
+              <span style="display:inline-flex; align-items:center; gap:0.4rem; padding:0.5rem 1rem; background:#f5f2ed; border-radius:10px; font-size:0.78rem; color:#1a1a1a;">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#c8a96e" stroke-width="2"><path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3"/></svg>
+                Infraestrutura completa
+              </span>
+              <span style="display:inline-flex; align-items:center; gap:0.4rem; padding:0.5rem 1rem; background:#f5f2ed; border-radius:10px; font-size:0.78rem; color:#1a1a1a;">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#c8a96e" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+                Área de espera
+              </span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Horários -->
+      <div class="section__header reveal" style="margin-bottom: 2rem;">
+        <p class="section__eyebrow">Horários disponíveis</p>
+        <h2 class="section__title" style="font-size: clamp(1.6rem, 3.5vw, 2.4rem);">Escolha o turno do passeio</h2>
+      </div>
+
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:2rem; max-width:680px; margin:0 auto;">
+
+        <!-- Horário 1 -->
+        <div class="reveal" style="background:#0a0a0a; border-radius:20px; overflow:hidden; border:1px solid rgba(200,169,110,0.15); transition:transform 0.4s cubic-bezier(.25,.1,.25,1), box-shadow 0.4s cubic-bezier(.25,.1,.25,1);" onmouseover="this.style.transform='translateY(-6px)';this.style.boxShadow='0 24px 64px rgba(0,0,0,0.25)';" onmouseout="this.style.transform='';this.style.boxShadow='none';">
+          <!-- Top accent -->
+          <div style="height:4px; background:linear-gradient(90deg, #c8a96e, #b08d57);"></div>
+          <div style="padding:2rem 1.5rem; text-align:center;">
+            <!-- Icon -->
+            <div style="width:56px; height:56px; border-radius:50%; background:rgba(200,169,110,0.1); display:flex; align-items:center; justify-content:center; margin:0 auto 1.2rem;">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#c8a96e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="M4.93 4.93l1.41 1.41"/><path d="M17.66 17.66l1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="M6.34 17.66l-1.41 1.41"/><path d="M19.07 4.93l-1.41 1.41"/></svg>
+            </div>
+            <!-- Time -->
+            <span style="display:block; font-family:'Cormorant Garamond',serif; font-size:2rem; font-weight:300; color:#fff; margin-bottom:0.3rem;">10h — 17h</span>
+            <!-- Badge -->
+            <span style="display:inline-block; padding:0.3rem 1rem; background:rgba(200,169,110,0.12); border-radius:60px; font-size:0.7rem; font-weight:500; letter-spacing:0.1em; text-transform:uppercase; color:#c8a96e; margin-bottom:1rem;">7 horas</span>
+            <!-- Desc -->
+            <p style="font-size:0.85rem; color:rgba(255,255,255,0.45); line-height:1.5;">Aproveite o melhor do sol no mar</p>
+          </div>
+        </div>
+
+        <!-- Horário 2 -->
+        <div class="reveal reveal--delay" style="background:#0a0a0a; border-radius:20px; overflow:hidden; border:1px solid rgba(200,169,110,0.15); transition:transform 0.4s cubic-bezier(.25,.1,.25,1), box-shadow 0.4s cubic-bezier(.25,.1,.25,1);" onmouseover="this.style.transform='translateY(-6px)';this.style.boxShadow='0 24px 64px rgba(0,0,0,0.25)';" onmouseout="this.style.transform='';this.style.boxShadow='none';">
+          <!-- Top accent -->
+          <div style="height:4px; background:linear-gradient(90deg, #b08d57, #c8a96e);"></div>
+          <div style="padding:2rem 1.5rem; text-align:center;">
+            <!-- Icon -->
+            <div style="width:56px; height:56px; border-radius:50%; background:rgba(200,169,110,0.1); display:flex; align-items:center; justify-content:center; margin:0 auto 1.2rem;">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#c8a96e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 18a5 5 0 0 0-10 0"/><line x1="12" y1="9" x2="12" y2="2"/><line x1="4.22" y1="10.22" x2="5.64" y2="11.64"/><line x1="1" y1="18" x2="3" y2="18"/><line x1="21" y1="18" x2="23" y2="18"/><line x1="18.36" y1="11.64" x2="19.78" y2="10.22"/></svg>
+            </div>
+            <!-- Time -->
+            <span style="display:block; font-family:'Cormorant Garamond',serif; font-size:2rem; font-weight:300; color:#fff; margin-bottom:0.3rem;">11h — 18h</span>
+            <!-- Badge -->
+            <span style="display:inline-block; padding:0.3rem 1rem; background:rgba(200,169,110,0.12); border-radius:60px; font-size:0.7rem; font-weight:500; letter-spacing:0.1em; text-transform:uppercase; color:#c8a96e; margin-bottom:1rem;">7 horas</span>
+            <!-- Desc -->
+            <p style="font-size:0.85rem; color:rgba(255,255,255,0.45); line-height:1.5;">Encerre o dia com o pôr do sol</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== HIGHLIGHT BANNER ========== -->
+  <section class="banner reveal">
+    <div class="container">
+      <blockquote class="banner__quote">
+        "Sem burocracia, sem agência.<br/>Direto com quem cuida do barco."
+      </blockquote>
+    </div>
+  </section>
+
+  <!-- ========== O BARCO ========== -->
+  <section class="section section--specs" id="specs">
+    <div class="container">
+      <div class="section__header reveal">
+        <p class="section__eyebrow">A Embarcação</p>
+        <h2 class="section__title">Tudo que você precisa a bordo</h2>
+      </div>
+
+      <div class="specs-grid">
+        <div class="spec-card reveal">
+          <span class="spec-card__number">60</span>
+          <span class="spec-card__unit">pés</span>
+          <p class="spec-card__label">Comprimento</p>
+        </div>
+        <div class="spec-card reveal">
+          <span class="spec-card__number">2</span>
+          <span class="spec-card__unit">quartos</span>
+          <p class="spec-card__label">Para descanso</p>
+        </div>
+        <div class="spec-card reveal">
+          <span class="spec-card__number">7h</span>
+          <span class="spec-card__unit">de passeio</span>
+          <p class="spec-card__label">Duração</p>
+        </div>
+        <div class="spec-card reveal">
+          <span class="spec-card__number">16</span>
+          <span class="spec-card__unit">pessoas</span>
+          <p class="spec-card__label">Capacidade máxima</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ========== GALERIA ========== -->
+  <section class="section section--galeria" id="galeria">
+    <div class="container">
+      <div class="section__header reveal">
+        <p class="section__eyebrow">Conheça a Beijoca</p>
+        <h2 class="section__title">Veja de perto</h2>
+      </div>
+      <div class="galeria reveal">
+        <!-- Interior — foto principal grande à esquerda -->
+        <div class="galeria__item galeria__item--hero" data-lightbox="assets/images/interior-new.png">
+          <img src="assets/images/interior-new.png" alt="Interior da Beijoca — quartos, cozinha e sala" class="galeria__img" />
+          <div class="galeria__caption">
+            <span class="galeria__caption-title">Interior completo</span>
+            <span class="galeria__caption-text">2 quartos, cozinha com geladeira, fogão e microondas, banheiro, sala e ar-condicionado</span>
+          </div>
+        </div>
+        <!-- Direita: fotos menores -->
+        <div class="galeria__item" data-lightbox="assets/images/galeria-4.jpeg">
+          <img src="assets/images/galeria-4.jpeg" alt="Proa da Beijoca" class="galeria__img" />
+          <div class="galeria__caption">
+            <span class="galeria__caption-title">Proa</span>
+            <span class="galeria__caption-text">Solarium para relaxar</span>
+          </div>
+        </div>
+        <div class="galeria__item" data-lightbox="assets/images/galeria-1.jpeg">
+          <img src="assets/images/galeria-1.jpeg" alt="Deck com mesa e sofá" class="galeria__img" />
+          <div class="galeria__caption">
+            <span class="galeria__caption-title">Deck</span>
+            <span class="galeria__caption-text">Mesa, sofá e churrasqueira</span>
+          </div>
+        </div>
+        <div class="galeria__item" data-lightbox="assets/images/galeria-2.jpeg">
+          <img src="assets/images/galeria-2.jpeg" alt="Cabine de comando" class="galeria__img" />
+          <div class="galeria__caption">
+            <span class="galeria__caption-title">Comando</span>
+            <span class="galeria__caption-text">Cabine de navegação</span>
+          </div>
+        </div>
+        <div class="galeria__item" data-lightbox="assets/images/galeria-3.jpeg">
+          <img src="assets/images/galeria-3.jpeg" alt="Mesa externa" class="galeria__img" />
+          <div class="galeria__caption">
+            <span class="galeria__caption-title">Área externa</span>
+            <span class="galeria__caption-text">Mesa com banco circular</span>
+          </div>
+        </div>
+        <!-- Foto externa do barco — largura total embaixo -->
+        <div class="galeria__item galeria__item--full" data-lightbox="assets/images/hero.png">
+          <img src="assets/images/hero.png" alt="Beijoca — vista externa Azimut 60 pés" class="galeria__img" />
+          <div class="galeria__caption">
+            <span class="galeria__caption-title">Beijoca</span>
+            <span class="galeria__caption-text">Azimut 60 pés — vista externa</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Lightbox -->
+      <div class="lightbox" id="lightbox">
+        <button class="lightbox__close" id="lightbox-close">&times;</button>
+        <img class="lightbox__img" id="lightbox-img" alt="" />
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== ROTEIRO — Mapa Interativo ========== -->
+  <section class="section section--roteiro" id="roteiro">
+    <div class="container">
+      <div class="section__header reveal">
+        <p class="section__eyebrow">Roteiro do Passeio</p>
+        <h2 class="section__title">Duas praias, você escolhe a ordem</h2>
+        <p class="section__text" style="margin-inline:auto;">O passeio tem duas paradas: Praia do Sangava e Praia do Góes. Você decide a ordem — e curte cada uma no seu tempo.</p>
+      </div>
+
+      <!-- Mapa -->
+      <div class="map-wrapper reveal">
+        <div id="route-map" class="route-map"></div>
+      </div>
+
+      <!-- As duas praias -->
+      <div class="route-stops">
+        <div class="route-stop reveal" data-stop="2">
+          <img src="assets/images/praia-sangava.jpg" alt="Praia do Sangava" class="route-stop__img" />
+          <div class="route-stop__marker">
+            <span class="route-stop__number">1</span>
+          </div>
+          <div class="route-stop__info">
+            <h3 class="route-stop__name">Praia do Sangava</h3>
+            <p class="route-stop__desc">A praia mais distante e mais tranquila. Ambiente sossegado, ideal para comer, relaxar e curtir o mar com calma. Sem som alto, sem agitação.</p>
+          </div>
+        </div>
+        <div class="route-stop reveal" data-stop="1">
+          <img src="assets/images/praia-goes.jpg" alt="Praia do Góes" class="route-stop__img" />
+          <div class="route-stop__marker">
+            <span class="route-stop__number">2</span>
+          </div>
+          <div class="route-stop__info">
+            <h3 class="route-stop__name">Praia do Góes</h3>
+            <p class="route-stop__desc">A praia mais badalada e animada. Mais perto da marina, perfeita para quem quer curtir um clima mais agitado e com mais gente.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Explicação de como funciona -->
+      <div class="route-explain reveal">
+        <p class="section__eyebrow">Como funciona o roteiro</p>
+        <h3 class="route-explain__title">Você escolhe uma das duas ordens:</h3>
+        <div class="route-options">
+          <div class="route-option">
+            <span class="route-option__tag">Recomendado</span>
+            <h4 class="route-option__title">Sangava primeiro</h4>
+            <div class="route-option__steps">
+              <span class="route-option__step">Marina</span>
+              <span class="route-option__arrow">&rarr;</span>
+              <span class="route-option__step route-option__step--highlight">Sangava</span>
+              <span class="route-option__arrow">&rarr;</span>
+              <span class="route-option__step route-option__step--highlight">Góes</span>
+              <span class="route-option__arrow">&rarr;</span>
+              <span class="route-option__step">Marina</span>
+            </div>
+            <p class="route-option__desc">Vai direto para a praia mais calma, almoça tranquilo, curte o mar. Na volta, para na Góes para animar antes de encerrar.</p>
+          </div>
+          <div class="route-option">
+            <h4 class="route-option__title">Góes primeiro</h4>
+            <div class="route-option__steps">
+              <span class="route-option__step">Marina</span>
+              <span class="route-option__arrow">&rarr;</span>
+              <span class="route-option__step route-option__step--highlight">Góes</span>
+              <span class="route-option__arrow">&rarr;</span>
+              <span class="route-option__step route-option__step--highlight">Sangava</span>
+              <span class="route-option__arrow">&rarr;</span>
+              <span class="route-option__step">Marina</span>
+            </div>
+            <p class="route-option__desc">Começa pela praia animada e depois vai para a Sangava curtir o sossego. Volta direto para a marina.</p>
+          </div>
+        </div>
+        <p class="route-explain__note">O roteiro sempre segue em uma direção — são duas paradas por passeio. Não é possível voltar a uma praia já visitada, pois o maior custo da embarcação é o combustível.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== A BORDO — Tripulação & O que levar ========== -->
+  <section class="section section--regras" id="bordo">
+    <div class="container">
+      <div class="split split--regras">
+        <!-- Tripulação -->
+        <div class="regras-card reveal">
+          <p class="section__eyebrow">Tripulação inclusa</p>
+          <h3 class="regras-card__title">Marinheiro a bordo</h3>
+          <p class="section__text">Você não precisa se preocupar com nada. O marinheiro cuida de toda a navegação e ainda prepara o churrasco para o grupo.</p>
+          <ul class="regras-card__list">
+            <li>
+              <span class="regras-card__check">&#10003;</span>
+              <span>Navegação segura por todo o roteiro</span>
+            </li>
+            <li>
+              <span class="regras-card__check">&#10003;</span>
+              <span>Prepara o churrasco completo para vocês</span>
+            </li>
+            <li>
+              <span class="regras-card__check">&#10003;</span>
+              <span>Suporte durante todo o passeio</span>
+            </li>
+            <li>
+              <span class="regras-card__check">&#10003;</span>
+              <span>Conhece as melhores paradas e horários</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- O que levar -->
+        <div class="regras-card regras-card--dark reveal reveal--delay">
+          <p class="section__eyebrow">O que você traz</p>
+          <h3 class="regras-card__title regras-card__title--light">Itens por sua conta</h3>
+          <p class="section__text section__text--light">O marinheiro faz o churrasco, mas os insumos ficam por conta do cliente. Confira a lista:</p>
+          <ul class="regras-card__list regras-card__list--light">
+            <li>
+              <span class="regras-card__check">&#10003;</span>
+              <span>Carnes, acompanhamentos e temperos</span>
+            </li>
+            <li>
+              <span class="regras-card__check">&#10003;</span>
+              <span>Carvão e acendedor</span>
+            </li>
+            <li>
+              <span class="regras-card__check">&#10003;</span>
+              <span>Gelo em quantidade suficiente</span>
+            </li>
+            <li>
+              <span class="regras-card__check">&#10003;</span>
+              <span>Água mineral</span>
+            </li>
+            <li>
+              <span class="regras-card__check">&#10003;</span>
+              <span>Bebidas de sua preferência</span>
+            </li>
+            <li>
+              <span class="regras-card__check">&#10003;</span>
+              <span>Guardanapo e papel toalha</span>
+            </li>
+            <li>
+              <span class="regras-card__check">&#10003;</span>
+              <span>Toalha de banho</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== CTA FINAL ========== -->
+  <section class="section section--closing">
+    <div class="container">
+      <div class="closing reveal">
+        <p class="section__eyebrow">Reserve agora</p>
+        <h2 class="closing__title">Seu dia no mar te espera</h2>
+        <p class="closing__text">
+          Fale direto com o proprietário e reserve a Beijoca para o seu grupo.
+          Sem burocracia, sem intermediários — só você e o mar.
+        </p>
+        <button class="btn" id="btn-agendar">Reservar Passeio</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="footer" id="contact">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <span class="footer__logo">Beijoca</span>
+        <p class="footer__tagline">Azimut 60 pés — Aluguel direto com o proprietário</p>
+      </div>
+      <div class="footer__links">
+        <a href="#como-funciona">Como Funciona</a>
+        <a href="#embarque">Embarque</a>
+        <a href="#roteiro">Roteiro</a>
+        <a href="#bordo">A Bordo</a>
+      </div>
+      <p class="footer__copy">&copy; 2026 Beijoca. Todos os direitos reservados.</p>
+    </div>
+  </footer>
+
+  <!-- ========== BOOKING MODAL ========== -->
+  <div class="booking" id="booking" aria-hidden="true">
+    <div class="booking__backdrop"></div>
+    <div class="booking__dialog" role="dialog" aria-modal="true" aria-label="Reservar passeio">
+      <div class="booking__header">
+        <h2 class="booking__title">Reservar Passeio</h2>
+        <button class="booking__close" id="booking-close" aria-label="Fechar">&times;</button>
+      </div>
+      <div class="booking__progress">
+        <div class="booking__progress-bar" id="booking-progress"></div>
+      </div>
+      <div class="booking__body">
+        <!-- Etapa 1: Data -->
+        <div class="booking__panel is-active" data-panel="1">
+          <p class="booking__step-label">Escolha a data</p>
+          <div class="booking__calendar">
+            <div class="booking__cal-nav">
+              <button class="booking__cal-arrow" id="cal-prev" aria-label="Mês anterior">&lsaquo;</button>
+              <span class="booking__cal-month" id="cal-month"></span>
+              <button class="booking__cal-arrow" id="cal-next" aria-label="Próximo mês">&rsaquo;</button>
+            </div>
+            <div class="booking__cal-weekdays">
+              <span>Dom</span><span>Seg</span><span>Ter</span><span>Qua</span><span>Qui</span><span>Sex</span><span>Sáb</span>
+            </div>
+            <div class="booking__cal-grid" id="cal-grid"></div>
+          </div>
+        </div>
+        <!-- Etapa 2: Passageiros -->
+        <div class="booking__panel" data-panel="2">
+          <p class="booking__step-label">Número de passageiros</p>
+          <div class="booking__pax">
+            <div class="booking__pax-row">
+              <div class="booking__pax-info">
+                <span class="booking__pax-type">Adultos</span>
+                <span class="booking__pax-detail">13 anos ou mais</span>
+              </div>
+              <div class="booking__pax-controls">
+                <button class="booking__pax-btn" data-pax="adults" data-action="dec" aria-label="Menos adultos">&minus;</button>
+                <span class="booking__pax-count" id="pax-adults">2</span>
+                <button class="booking__pax-btn" data-pax="adults" data-action="inc" aria-label="Mais adultos">&plus;</button>
+              </div>
+            </div>
+            <div class="booking__pax-row">
+              <div class="booking__pax-info">
+                <span class="booking__pax-type">Crianças</span>
+                <span class="booking__pax-detail">0 — 12 anos</span>
+              </div>
+              <div class="booking__pax-controls">
+                <button class="booking__pax-btn" data-pax="children" data-action="dec" aria-label="Menos crianças">&minus;</button>
+                <span class="booking__pax-count" id="pax-children">0</span>
+                <button class="booking__pax-btn" data-pax="children" data-action="inc" aria-label="Mais crianças">&plus;</button>
+              </div>
+            </div>
+            <p class="booking__pax-max">Máximo de 16 passageiros no total</p>
+          </div>
+        </div>
+        <!-- Etapa 3: Embarque & Horário -->
+        <div class="booking__panel" data-panel="3">
+          <p class="booking__step-label">Embarque e horário</p>
+          <p style="font-size:0.78rem; color:var(--color-muted); margin-bottom:1rem; text-transform:uppercase; letter-spacing:0.1em;">Local de embarque</p>
+          <div class="booking__slots" id="booking-embarque"></div>
+          <p style="font-size:0.78rem; color:var(--color-muted); margin:1.5rem 0 1rem; text-transform:uppercase; letter-spacing:0.1em;">Horário</p>
+          <div class="booking__slots" id="booking-slots"></div>
+        </div>
+        <!-- Etapa 4: Confirmação -->
+        <div class="booking__panel" data-panel="4">
+          <p class="booking__step-label">Resumo da reserva</p>
+          <div class="booking__summary" id="booking-summary"></div>
+        </div>
+      </div>
+      <div class="booking__footer">
+        <button class="booking__btn booking__btn--back" id="booking-back">Voltar</button>
+        <button class="booking__btn booking__btn--next" id="booking-next" disabled>Próximo</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- GSAP + ScrollTrigger -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <!-- Leaflet — mapa interativo -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
